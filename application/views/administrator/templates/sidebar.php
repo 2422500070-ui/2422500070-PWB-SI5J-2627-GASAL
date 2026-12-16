@@ -33,11 +33,12 @@
 
     <!-- Sidebar Menu -->
     <nav class="mt-2">
+      <?php $seg2 = $this->uri->segment(2); ?>
       <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
         <!-- Menu Master (Sesuai Modul Pertemuan 4) -->
-        <li class="nav-item menu-open">
-          <a href="#" class="nav-link active">
+        <li class="nav-item <?= in_array($seg2, ['kategori', 'produk', 'ekspedisi']) ? 'menu-open' : '' ?>">
+          <a href="#" class="nav-link <?= in_array($seg2, ['kategori', 'produk', 'ekspedisi']) ? 'active' : '' ?>">
             <i class="nav-icon fas fa-tachometer-alt"></i>
             <p>
               Master
@@ -46,24 +47,34 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="<?= base_url('admin/kategori'); ?>" class="nav-link active">
+              <a href="<?= base_url('admin/kategori'); ?>" class="nav-link <?= ($seg2 == 'kategori') ? 'active' : '' ?>">
                 <i class="far fa-circle nav-icon"></i>
                 <p>Kategori</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="<?= base_url('admin/produk'); ?>" class="nav-link">
+              <a href="<?= base_url('admin/produk'); ?>" class="nav-link <?= ($seg2 == 'produk') ? 'active' : '' ?>">
                 <i class="far fa-circle nav-icon"></i>
                 <p>Produk</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="<?= base_url('admin/ekspedisi'); ?>" class="nav-link">
+              <a href="<?= base_url('admin/ekspedisi'); ?>" class="nav-link <?= ($seg2 == 'ekspedisi') ? 'active' : '' ?>">
                 <i class="far fa-circle nav-icon"></i>
                 <p>Ekspedisi</p>
               </a>
             </li>
           </ul>
+        </li>
+
+        <!-- Menu Pesanan -->
+        <li class="nav-item">
+          <a href="<?= base_url('admin/pesanan'); ?>" class="nav-link <?= ($seg2 == 'pesanan') ? 'active' : '' ?>">
+            <i class="nav-icon fas fa-shopping-cart"></i>
+            <p>
+              Pesanan
+            </p>
+          </a>
         </li>
 
         <!-- Menu Logout -->
