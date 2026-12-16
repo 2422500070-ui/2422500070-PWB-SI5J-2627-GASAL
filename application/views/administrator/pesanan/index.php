@@ -65,13 +65,30 @@
                                             </td>
                                             <td>Rp. <?= number_format($pesanan['total_pesanan'] ?? 0) ?></td>
                                             <td>
-                                                <?= htmlspecialchars($pesanan['status_pembayaran'] ?? 'Menunggu Pembayaran') ?>
+                                                <?php if (($pesanan['status_pembayaran'] ?? '') === 'Bayar'): ?>
+                                                    <span class="badge bg-success">Bayar</span><br>
+                                                <?php else: ?>
+                                                    <span class="badge bg-warning text-dark">Menunggu Pembayaran</span><br>
+                                                <?php endif; ?>
+
+                                                <?php if (!empty($pesanan['pengiriman'])) : ?>
+                                                    <span class="badge bg-info text-dark">Sudah Dikirim</span><br>
+                                                    <small class="text-muted"><?= htmlspecialchars($pesanan['pengiriman']['ekspedisi'] ?? '-') ?> - <?= htmlspecialchars($pesanan['pengiriman']['no_resi'] ?? '-') ?> (<?= htmlspecialchars($pesanan['pengiriman']['tanggal_kirim'] ?? '-') ?>)</small>
+                                                <?php else: ?>
+                                                    <span class="badge bg-secondary">Belum Dikirim</span>
+                                                <?php endif; ?>
                                             </td>
                                             <td>
                                                 <a href="<?= base_url('admin/pesanan/cetak/' . $pesanan['id_pesanan']) ?>"><span class="badge bg-success">Cetak Struk</span></a>
-                                                <a href="#" onclick="return false;"><span class="badge bg-secondary">Data Kirim</span></a><br>
-                                                <a href="#" onclick="return false;"><span class="badge bg-warning">Cetak Kirim</span></a>
-                                                <a href="#" onclick="return false;"><span class="badge bg-primary">Input Pengiriman</span></a>
+                                                <?php if (($pesanan['status_pembayaran'] ?? '') === 'Bayar'): ?>
+                                                    <?php if (!empty($pesanan['pengiriman'])) : ?>
+                                                        <a href="<?= base_url('admin/pesanan/data-kirim/' . $pesanan['id_pesanan']) ?>"><span class="badge bg-secondary">Data Kirim</span></a><br>
+                                                        <a href="<?= base_url('admin/pesanan/cetak-kirim/' . $pesanan['id_pesanan']) ?>"><span class="badge bg-warning">Cetak Kirim</span></a>
+                                                        <a href="<?= base_url('admin/pesanan/input-kirim/' . $pesanan['id_pesanan']) ?>"><span class="badge bg-primary">Ubah Pengiriman</span></a>
+                                                    <?php else: ?>
+                                                        <a href="<?= base_url('admin/pesanan/input-kirim/' . $pesanan['id_pesanan']) ?>"><span class="badge bg-primary">Input Pengiriman</span></a>
+                                                    <?php endif; ?>
+                                                <?php endif; ?>
                                             </td>
                                         </tr>
                                     <?php $no++;

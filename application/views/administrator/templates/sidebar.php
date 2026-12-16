@@ -14,7 +14,6 @@
         <img src="<?= base_url('assets/'); ?>dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
       </div>
       <div class="info">
-        <!-- Nama diambil dinamis dari session -->
         <a href="#" class="d-block"><?= $this->session->userdata('full_name'); ?></a>
       </div>
     </div>
@@ -36,7 +35,7 @@
       <?php $seg2 = $this->uri->segment(2); ?>
       <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-        <!-- Menu Master (Sesuai Modul Pertemuan 4) -->
+        <!-- Menu Master -->
         <li class="nav-item <?= in_array($seg2, ['kategori', 'produk', 'ekspedisi']) ? 'menu-open' : '' ?>">
           <a href="#" class="nav-link <?= in_array($seg2, ['kategori', 'produk', 'ekspedisi']) ? 'active' : '' ?>">
             <i class="nav-icon fas fa-tachometer-alt"></i>
@@ -71,9 +70,15 @@
         <li class="nav-item">
           <a href="<?= base_url('admin/pesanan'); ?>" class="nav-link <?= ($seg2 == 'pesanan') ? 'active' : '' ?>">
             <i class="nav-icon fas fa-shopping-cart"></i>
-            <p>
-              Pesanan
-            </p>
+            <p>Pesanan</p>
+          </a>
+        </li>
+
+        <!-- Menu Laporan -->
+        <li class="nav-item">
+          <a href="<?= base_url('admin/laporan'); ?>" class="nav-link <?= ($seg2 == 'laporan') ? 'active' : '' ?>">
+            <i class="nav-icon fas fa-file-alt"></i>
+            <p>Laporan</p>
           </a>
         </li>
 
@@ -81,9 +86,7 @@
         <li class="nav-item">
           <a href="<?= base_url('admin/logout'); ?>" class="nav-link text-danger">
             <i class="nav-icon fas fa-sign-out-alt"></i>
-            <p>
-              Logout
-            </p>
+            <p>Logout</p>
           </a>
         </li>
 
